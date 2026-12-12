@@ -960,7 +960,8 @@
         <span>库克山</span><span>→</span>
         <span>瓦纳卡</span><span>→</span>
         <span>皇后镇</span><span>→</span>
-        <span>米尔福德峡湾</span>
+        <span>米尔福德峡湾</span><span>→</span>
+        <span>墨尔本</span>
       </div>
       <div class="hero-stats">
         <div class="stat-card">
@@ -969,7 +970,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">已确认航班与活动</div>
-          <div class="stat-val">2 程机票 · 3 项体验</div>
+          <div class="stat-val">3 程机票 · 3 项体验</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">关键衔接提醒</div>
@@ -990,7 +991,7 @@
           每日时间轴 <span class="tab-badge">12</span>
         </button>
         <button class="tab-btn" data-tab="bookings" role="tab" aria-selected="false">
-          已订与住宿 <span class="tab-badge">10</span>
+          已订与住宿 <span class="tab-badge">11</span>
         </button>
         <button class="tab-btn" data-tab="alerts" role="tab" aria-selected="false">
           衔接提醒 <span class="tab-badge" id="navAlertBadge">5</span>
@@ -1031,7 +1032,7 @@
 
     <!-- TAB 2: BOOKINGS -->
     <section id="view-bookings" class="view-panel">
-      <h2 class="section-heading">已出票航班（去程 2 程）</h2>
+      <h2 class="section-heading">已出票航班（3 程）</h2>
       <div class="cards-grid" id="flightBookingsGrid"></div>
 
       <h2 class="section-heading">旅行团订单（12.20 – 12.24）</h2>
@@ -1240,14 +1241,14 @@
           id: 'd5', date: '12.24', weekday: '周四', city: '皇后镇 ↔ 米尔福德峡湾',
           phase: 'tour', hasBooked: true, statusLabel: '跟团 D5 · 离团换酒店', statusClass: 'tag-amber', cardStyle: 'highlight-alert',
           title: '米尔福德峡湾一日游 + 切换至湖畔青旅',
-          subtitle: 'Holiday Inn 退房 → Realnz 峡湾一日游 → 入住 Haka House 湖畔',
-          transport: 'Realnz 往返大巴（早出晚归约 12–13 小时）；无送机服务',
-          meals: '早：酒店西式（注意早出发可能赶不上常规早餐）｜ 午晚餐自理',
+          subtitle: '06:50 巴士集合 → RealNZ 峡湾游船 → 入住 Haka House 湖畔',
+          transport: 'A-RealNZ船 + 皇后镇市区酒店巴士站往返接送（约 06:50 集合）；无送机服务',
+          meals: '早：酒店西式（06:50 集合较早，建议提前一晚问酒店能否打包早饭）｜ 午晚餐自理',
           hotel: '哈卡皇后镇湖畔酒店 Haka House Queenstown Lakefront（12.24–12.26，2晚 · 8人湖景混合宿舍）',
-          description: '跟团最后一天自行退房，全天参加 Realnz 米尔福德峡湾一日游，领略冰川峡湾与瀑布奇观，晚间返回皇后镇市中心入住湖畔青旅。',
-          tip: '关键衔接日！峡湾大巴极早出发（常在 07:00 前后），请提前确认行李寄存方案（一早寄存在 Haka House 或确认 Realnz 是否可随车带大箱）以及 Realnz 具体上车点。',
+          description: '跟团最后一天自行退房，06:50 预计集合参加 RealNZ 米尔福德峡湾一日游（巴士往返+游船），晚间返回皇后镇市中心入住湖畔青旅。',
+          tip: '关键衔接日！06:50 集合非常早（以出行前通知为准），且需从机场附近的 Holiday Inn 换到市中心 Haka House，务必提前确认上车点及大件行李寄存/随车方案（12.17 00:00 前可免费退订）。',
           bookedItems: [
-            { time: '全天（早出晚归）', name: '新西兰米尔福德峡湾一日游 | Realnz 直订', meta: '预订成功 ｜ 皇后镇出发/返回，需核对具体上车点与集合时间' },
+            { time: '06:50 预计集合', name: '新西兰米尔福德峡湾一日游（A-RealNZ船 + 皇后镇巴士往返）', meta: '成人 x1 ｜ 皇后镇市区大部分酒店巴士站接送 ｜ 订单号：1128151124287480' },
             { time: '入住（2 晚）', name: '哈卡皇后镇湖畔酒店（Haka House Queenstown Lakefront）', meta: '12.24 入住 – 12.26 离店 ｜ 8人湖景混合宿舍（1张床位）' }
           ]
         },
@@ -1314,16 +1315,18 @@
           bookedItems: []
         },
         {
-          id: 'd11', date: '12.30', weekday: '周三', city: '皇后镇 (ZQN)',
-          phase: 'unplanned', statusLabel: '返程离店', statusClass: 'tag-gray', cardStyle: 'highlight-free',
-          title: '哈卡湖畔酒店退房 → 皇后镇机场返程',
-          subtitle: '整理行李退房 → 前往 ZQN 机场',
-          transport: '从 Haka House 乘 Orbus 1 路公交或打车至皇后镇机场（约 15–25 分钟）',
+          id: 'd11', date: '12.30', weekday: '周三', city: '皇后镇 (ZQN) → 墨尔本 (MEL)',
+          phase: 'unplanned', hasBooked: true, statusLabel: '19:55 飞墨尔本 · 离店', statusClass: 'tag-teal', cardStyle: 'highlight-booked',
+          title: '皇后镇最后漫游 → 晚班机飞墨尔本',
+          subtitle: '上午退房寄存行李 → 17:30 抵机场 → 19:55 VA148 飞墨尔本 T2',
+          transport: '维珍澳洲航空 VA148（19:55 皇后镇 → 21:30 墨尔本 T2）；市区至机场约 15–25 分钟',
           meals: '自理',
-          hotel: '今日离店',
-          description: '结束 11 天新西兰南岛之旅！提前确认退房时间与航班值机时间。',
-          tip: '',
-          bookedItems: []
+          hotel: '今日离店（21:30 抵墨尔本）',
+          description: '白天在皇后镇还有完整自由时间，退房后可把行李寄存在 Haka House，轻松逛街吃顿大餐，傍晚再前往机场搭 19:55 国际航班飞往墨尔本。',
+          tip: '国际航班建议 17:00–17:30 抵达皇后镇机场办理值机与出境手续。',
+          bookedItems: [
+            { time: '19:55 – 21:30 (当地)', name: '维珍澳洲航空 VA148（皇后镇 → 墨尔本 T2）', meta: '已出票 ｜ 国际航班，建议 17:00–17:30 抵达 ZQN 机场' }
+          ]
         }
       ];
 
@@ -1352,6 +1355,17 @@
               '出行人：YANG/JIAPENG ｜ 抵达时间完美匹配 5 日团接机窗口'
             ],
             defaultRef: 'D5YVW3'
+          },
+          {
+            id: 'bk_f3',
+            name: '维珍澳洲航空 VA148（皇后镇 → 墨尔本 T2）',
+            badge: '已出票 · 12.30 周三',
+            badgeClass: 'tag-teal',
+            details: [
+              '时间：19:55 皇后镇起飞 → 21:30（当地）抵墨尔本 T2',
+              '备注：当天白天可退房寄存行李在皇后镇游玩，17:00–17:30 前往机场'
+            ],
+            defaultRef: ''
           }
         ],
         tour: [
@@ -1400,11 +1414,11 @@
             badge: '预订成功 · 12.24 周四',
             badgeClass: 'tag-teal',
             details: [
-              '日期：2026-12-24 周四（皇后镇出发/返回）',
-              '运营商：RealNZ 直订',
-              '待核对：请把确认函上的具体上车地点与集合时间填在下方或 12.24 笔记中'
+              '套餐：A-RealNZ船 + 皇后镇巴士往返（成人 x1）',
+              '集合：06:50 预计集合，皇后镇市区大部分酒店巴士站接送（以出行前通知为准）',
+              '退改：2026-12-17 00:00（当地时间）前免费退订'
             ],
-            defaultRef: ''
+            defaultRef: '1128151124287480'
           }
         ],
         hotels: [
@@ -1499,7 +1513,7 @@
         { id: 'ck_1', cat: '行前必办', text: '核对护照有效期、新西兰签证或 NZeTA（提前至少 72 小时）并存电子版', done: false },
         { id: 'ck_2', cat: '行前必办', text: '购买涵盖行程延误、医疗及户外项目的旅行保险', done: false },
         { id: 'ck_3', cat: '行前必办', text: '把 12.20 澳航 QF191（12:25 抵基督城）发给 5 日团客服确认接机', done: false },
-        { id: 'ck_4', cat: '行程衔接', text: '查看 12.24 Realnz 米尔福德峡湾确认函：核对集合时间、上车点及行李政策', done: false },
+        { id: 'ck_4', cat: '行程衔接', text: '确认 12.24 米尔福德峡湾（预计 06:50 集合）最终接送站点与大件行李安置方案（12.17 前可免费退）', done: false },
         { id: 'ck_5', cat: '行程衔接', text: '发邮件或留言给 Haka House，申请合并 12.24–26 与 12.26–30 两笔床位订单', done: false },
         { id: 'ck_6', cat: '行程衔接', text: '12.15 00:00 前再次确认 12.23 TSS 蒸汽船（11:00 场）无需退改', done: false },
         { id: 'ck_7', cat: '行程衔接', text: '规划 12.25 圣诞节当天餐食/活动，并列好 12.26–12.29 皇后镇备选清单', done: false },
@@ -1517,7 +1531,7 @@
           timelineFilter: 'all',
           openDays: ['d0', 'd1', 'd4', 'd5'],
           customNotes: {},
-          bookingRefs: { bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904' },
+          bookingRefs: { bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480' },
           resolvedAlerts: [],
           checklist: DEFAULT_CHECKLIST.map(item => Object.assign({}, item)),
           checkFilter: 'all'
@@ -1531,7 +1545,7 @@
             timelineFilter: parsed.timelineFilter || 'all',
             openDays: Array.isArray(parsed.openDays) ? parsed.openDays : fallback.openDays,
             customNotes: parsed.customNotes && typeof parsed.customNotes === 'object' ? parsed.customNotes : {},
-            bookingRefs: Object.assign({ bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904' }, parsed.bookingRefs || {}),
+            bookingRefs: Object.assign({ bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480' }, parsed.bookingRefs || {}),
             resolvedAlerts: Array.isArray(parsed.resolvedAlerts) ? parsed.resolvedAlerts : [],
             checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : fallback.checklist,
             checkFilter: parsed.checkFilter || 'all'
