@@ -968,7 +968,7 @@
     <div class="hero-inner">
       <div class="hero-top-row">
         <span class="date-pill">2026.12.19 周六 – 12.30 周三 · 12天11晚</span>
-        <span class="offline-pill">纯离线单页手账 · 自动本地保存</span>
+        <span class="offline-pill" id="weatherSyncBadge">离线可用 · 联网自动同步实时天气</span>
       </div>
       <h1>新西兰南岛旅行手账</h1>
       <div class="hero-route">
@@ -1020,6 +1020,10 @@
         </button>
       </div>
       <div class="nav-actions">
+        <button class="icon-btn" id="refreshWeatherBtn" title="联网刷新最新 16 天天气预报">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span class="btn-label">刷新天气</span>
+        </button>
         <button class="icon-btn" id="openBackupBtn" title="导出或导入本地备份">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="btn-label">备份</span>
@@ -1189,7 +1193,7 @@
 
       const DAYS_DATA = [
         {
-          id: 'd0', weather: '18–23°C · 多云', outfit: '悉尼温暖舒适：短袖或透气长袖 + 薄外套（机舱与早晚防凉）+ 轻便运动鞋。', date: '12.19', weekday: '周六', city: '成都 → 悉尼 (SYD)',
+          id: 'd0', isoDate: '2026-12-19', weatherLoc: 'sydney', weather: '18–23°C · 多云', outfit: '悉尼温暖舒适：短袖或透气长袖 + 薄外套（机舱与早晚防凉）+ 轻便运动鞋。', date: '12.19', weekday: '周六', city: '成都 → 悉尼 (SYD)',
           phase: 'booked', hasBooked: true, statusLabel: '去程转机 · 已出票', statusClass: 'tag-teal', cardStyle: 'highlight-booked',
           title: '成都飞悉尼 · 机场过夜中转',
           subtitle: '01:25 成都天府 T1 起飞 → 15:05 抵悉尼 T1 → 入住途乐酒店',
@@ -1204,7 +1208,7 @@
           ]
         },
         {
-          id: 'd1', weather: '8–19°C · 多云转阵雨', outfit: '悉尼早间微凉、基督城多云偶雨：长袖卫衣/衬衫 + 防风防水外套 + 长裤，随身带雨具。', date: '12.20', weekday: '周日', city: '悉尼 → 基督城 (CHC)',
+          id: 'd1', isoDate: '2026-12-20', weatherLoc: 'christchurch', weather: '8–19°C · 多云转阵雨', outfit: '悉尼早间微凉、基督城多云偶雨：长袖卫衣/衬衫 + 防风防水外套 + 长裤，随身带雨具。', date: '12.20', weekday: '周日', city: '悉尼 → 基督城 (CHC)',
           phase: 'tour', hasBooked: true, statusLabel: '飞抵基督城 · 跟团 D1', statusClass: 'tag-indigo', cardStyle: 'highlight-booked',
           title: '悉尼直飞基督城 · 落地接机参团',
           subtitle: '07:20 悉尼 T1 起飞 → 12:25 抵基督城 → 导游接机入住',
@@ -1218,7 +1222,7 @@
           ]
         },
         {
-          id: 'd2', weather: '6–16°C · 多云零星小雨', outfit: '洋葱式叠穿！白天短袖/长袖 + 抓绒/针织衫 + 防风外套；夜晚蒂卡波观星寒凉，务必加轻薄羽绒服、长裤与保暖帽。', date: '12.21', weekday: '周一', city: '基督城 → 蒂卡波湖',
+          id: 'd2', isoDate: '2026-12-21', weatherLoc: 'tekapo', weather: '6–16°C · 多云零星小雨', outfit: '洋葱式叠穿！白天短袖/长袖 + 抓绒/针织衫 + 防风外套；夜晚蒂卡波观星寒凉，务必加轻薄羽绒服、长裤与保暖帽。', date: '12.21', weekday: '周一', city: '基督城 → 蒂卡波湖',
           phase: 'tour', statusLabel: '跟团 D2 · 含三文鱼自助', statusClass: 'tag-indigo', cardStyle: 'highlight-booked',
           title: '基督城市区 → 蒂卡波湖 & 暗夜观星',
           subtitle: '艺术中心 / 雅芳河 / 回忆桥 → 好牧羊人教堂 → 银河观星',
@@ -1230,7 +1234,7 @@
           bookedItems: []
         },
         {
-          id: 'd3', weather: '7–18°C · 多云偶阵雨', outfit: '库克山谷风大温差明显：速干/长袖打底 + 卫衣/抓绒 + 冲锋衣 + 防滑运动/徒步鞋（乘冰川直升机需墨镜和保暖外套）。', date: '12.22', weekday: '周二', city: '蒂卡波 → 库克山 → 瓦纳卡 → 皇后镇',
+          id: 'd3', isoDate: '2026-12-22', weatherLoc: 'queenstown', weather: '7–18°C · 多云偶阵雨', outfit: '库克山谷风大温差明显：速干/长袖打底 + 卫衣/抓绒 + 冲锋衣 + 防滑运动/徒步鞋（乘冰川直升机需墨镜和保暖外套）。', date: '12.22', weekday: '周二', city: '蒂卡波 → 库克山 → 瓦纳卡 → 皇后镇',
           phase: 'tour', statusLabel: '跟团 D3 · 精华公路日', statusClass: 'tag-indigo', cardStyle: 'highlight-booked',
           title: '南岛中线全景日 · 傍晚抵皇后镇',
           subtitle: '库克山国家公园 → 普卡基湖 → 瓦纳卡孤独之树 → 瓦卡蒂普湖',
@@ -1242,7 +1246,7 @@
           bookedItems: []
         },
         {
-          id: 'd4', weather: '8–19°C · 多云间阵雨', outfit: '湖面与山顶风大：短袖/薄长袖 + 卫衣或轻羽绒 + 防风外套；玩 5 圈 Luge 务必穿包趾运动鞋与长裤，傍晚山顶较凉带外套。', date: '12.23', weekday: '周三', city: '皇后镇',
+          id: 'd4', isoDate: '2026-12-23', weatherLoc: 'queenstown', weather: '8–19°C · 多云间阵雨', outfit: '湖面与山顶风大：短袖/薄长袖 + 卫衣或轻羽绒 + 防风外套；玩 5 圈 Luge 务必穿包趾运动鞋与长裤，傍晚山顶较凉带外套。', date: '12.23', weekday: '周三', city: '皇后镇',
           phase: 'tour', hasBooked: true, statusLabel: '跟团 D4 · 自由日（已排满）', statusClass: 'tag-teal', cardStyle: 'highlight-booked',
           title: '百年蒸汽船农场 BBQ + 天空缆车 Luge 5 圈 + 山顶自助',
           subtitle: '10:40 码头集合 → 11:00 蒸汽船 → 傍晚缆车滑板车 → 19:15 晚餐',
@@ -1257,7 +1261,7 @@
           ]
         },
         {
-          id: 'd5', weather: '7–17°C · 阴/多雨', outfit: '峡湾多雨且游船甲板风大有瀑布水雾：带帽防水冲锋衣必备！内搭抓绒/卫衣 + 长裤 + 防水/防滑鞋（甲板不建议打伞）。', date: '12.24', weekday: '周四', city: '皇后镇 ↔ 米尔福德峡湾',
+          id: 'd5', isoDate: '2026-12-24', weatherLoc: 'milford', weather: '7–17°C · 阴/多雨', outfit: '峡湾多雨且游船甲板风大有瀑布水雾：带帽防水冲锋衣必备！内搭抓绒/卫衣 + 长裤 + 防水/防滑鞋（甲板不建议打伞）。', date: '12.24', weekday: '周四', city: '皇后镇 ↔ 米尔福德峡湾',
           phase: 'tour', hasBooked: true, statusLabel: '跟团 D5 · 离团换酒店', statusClass: 'tag-amber', cardStyle: 'highlight-alert',
           title: '米尔福德峡湾一日游 + 切换至湖畔青旅',
           subtitle: '06:50 巴士集合 → RealNZ 峡湾游船 → 入住 Haka House 湖畔',
@@ -1272,7 +1276,7 @@
           ]
         },
         {
-          id: 'd6', weather: '7–18°C · 阴有阵雨', outfit: '圣诞节慢逛防阵雨：舒适长袖/卫衣 + 防水风衣/冲锋衣 + 运动鞋，随身带折叠伞。', date: '12.25', weekday: '周五', city: '皇后镇',
+          id: 'd6', isoDate: '2026-12-25', weatherLoc: 'queenstown', weather: '7–18°C · 阴有阵雨', outfit: '圣诞节慢逛防阵雨：舒适长袖/卫衣 + 防水风衣/冲锋衣 + 运动鞋，随身带折叠伞。', date: '12.25', weekday: '周五', city: '皇后镇',
           phase: 'unplanned', statusLabel: '圣诞节 · 待规划', statusClass: 'tag-coral', cardStyle: 'highlight-alert',
           title: '圣诞节公休 · 皇后镇慢节奏自由行',
           subtitle: '待安排（建议湖畔徒步 / 公共厨房做圣诞餐 / 确认营业项目）',
@@ -1284,7 +1288,7 @@
           bookedItems: []
         },
         {
-          id: 'd7', weather: '8–18°C · 晴朗', outfit: '南岛晴天紫外线极强：白天短袖/衬衫 + 薄防晒外套 + 墨镜、遮阳帽与高倍防晒霜；早晚加防风外套。', date: '12.26', weekday: '周六', city: '皇后镇',
+          id: 'd7', isoDate: '2026-12-26', weatherLoc: 'queenstown', weather: '8–18°C · 晴朗', outfit: '南岛晴天紫外线极强：白天短袖/衬衫 + 薄防晒外套 + 墨镜、遮阳帽与高倍防晒霜；早晚加防风外套。', date: '12.26', weekday: '周六', city: '皇后镇',
           phase: 'unplanned', hasBooked: true, statusLabel: 'Boxing Day · 续住新单', statusClass: 'tag-amber', cardStyle: 'highlight-free',
           title: 'Boxing Day · 皇后镇自由行（待规划）',
           subtitle: '切换至第二笔 4 晚住宿订单（提前备注合并免换床位）',
@@ -1298,7 +1302,7 @@
           ]
         },
         {
-          id: 'd8', weather: '9–23°C · 多云升温', outfit: '昼夜温差超 12°C：白天夏装短袖/速干衣即可，早晚与傍晚小雨备好轻薄防风防雨外套。', date: '12.27', weekday: '周日', city: '皇后镇 / 周边',
+          id: 'd8', isoDate: '2026-12-27', weatherLoc: 'queenstown', weather: '9–23°C · 多云升温', outfit: '昼夜温差超 12°C：白天夏装短袖/速干衣即可，早晚与傍晚小雨备好轻薄防风防雨外套。', date: '12.27', weekday: '周日', city: '皇后镇 / 周边',
           phase: 'unplanned', statusLabel: '待规划', statusClass: 'tag-gray', cardStyle: 'highlight-free',
           title: '皇后镇自由行 Day 3（待规划）',
           subtitle: '备选：格林诺奇天堂镇（指环王取景地）/ Dart River 喷射快艇',
@@ -1310,7 +1314,7 @@
           bookedItems: []
         },
         {
-          id: 'd9', weather: '9–22°C · 气候参考', outfit: '12 月下旬常年气候参考（晴雨多变）：短袖 + 轻薄卫衣/防晒衣 + 冲锋衣备用；若玩跳伞/快艇穿运动裤与运动鞋。', date: '12.28', weekday: '周一', city: '皇后镇 / 周边',
+          id: 'd9', isoDate: '2026-12-28', weatherLoc: 'queenstown', weather: '9–22°C · 气候参考', outfit: '12 月下旬常年气候参考（晴雨多变）：短袖 + 轻薄卫衣/防晒衣 + 冲锋衣备用；若玩跳伞/快艇穿运动裤与运动鞋。', date: '12.28', weekday: '周一', city: '皇后镇 / 周边',
           phase: 'unplanned', statusLabel: '待规划', statusClass: 'tag-gray', cardStyle: 'highlight-free',
           title: '皇后镇自由行 Day 4（待规划）',
           subtitle: '备选：高空跳伞 / 滑翔伞 / 吉布斯顿酒庄品酒 / 瓦纳卡深度游',
@@ -1322,7 +1326,7 @@
           bookedItems: []
         },
         {
-          id: 'd10', weather: '9–22°C · 气候参考', outfit: '12 月下旬常年气候参考：短袖 + 舒适外套 + 墨镜防晒，方便逛小镇与湖畔日落。', date: '12.29', weekday: '周二', city: '皇后镇',
+          id: 'd10', isoDate: '2026-12-29', weatherLoc: 'queenstown', weather: '9–22°C · 气候参考', outfit: '12 月下旬常年气候参考：短袖 + 舒适外套 + 墨镜防晒，方便逛小镇与湖畔日落。', date: '12.29', weekday: '周二', city: '皇后镇',
           phase: 'unplanned', statusLabel: '待规划', statusClass: 'tag-gray', cardStyle: 'highlight-free',
           title: '皇后镇自由行 Day 5 · 查漏补缺日（待规划）',
           subtitle: '备选：补玩受天气改期的项目 / 采购伴手礼 / 湖畔日落',
@@ -1334,7 +1338,7 @@
           bookedItems: []
         },
         {
-          id: 'd11', weather: '9–22°C / 墨尔本 13–24°C', outfit: '短袖 + 宽松长裤 + 轻便开衫或薄外套，兼顾皇后镇白天漫步、晚班机机舱保暖与墨尔本夏夜气候。', date: '12.30', weekday: '周三', city: '皇后镇 (ZQN) → 墨尔本 (MEL)',
+          id: 'd11', isoDate: '2026-12-30', weatherLoc: 'queenstown', weather: '9–22°C / 墨尔本 13–24°C', outfit: '短袖 + 宽松长裤 + 轻便开衫或薄外套，兼顾皇后镇白天漫步、晚班机机舱保暖与墨尔本夏夜气候。', date: '12.30', weekday: '周三', city: '皇后镇 (ZQN) → 墨尔本 (MEL)',
           phase: 'unplanned', hasBooked: true, statusLabel: '19:55 飞墨尔本 · 离店', statusClass: 'tag-teal', cardStyle: 'highlight-booked',
           title: '皇后镇最后漫游 → 晚班机飞墨尔本',
           subtitle: '上午退房寄存行李 → 17:30 抵机场 → 19:55 VA148 飞墨尔本 T2',
@@ -1553,7 +1557,9 @@
           bookingRefs: { bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480' },
           resolvedAlerts: [],
           checklist: DEFAULT_CHECKLIST.map(item => Object.assign({}, item)),
-          checkFilter: 'all'
+          checkFilter: 'all',
+          liveWeather: {},
+          weatherUpdatedAt: ''
         };
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1567,7 +1573,9 @@
             bookingRefs: Object.assign({ bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480' }, parsed.bookingRefs || {}),
             resolvedAlerts: Array.isArray(parsed.resolvedAlerts) ? parsed.resolvedAlerts : [],
             checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : fallback.checklist,
-            checkFilter: parsed.checkFilter || 'all'
+            checkFilter: parsed.checkFilter || 'all',
+            liveWeather: parsed.liveWeather && typeof parsed.liveWeather === 'object' ? parsed.liveWeather : {},
+            weatherUpdatedAt: parsed.weatherUpdatedAt || ''
           };
         } catch (e) {
           return fallback;
@@ -1665,6 +1673,8 @@
         container.innerHTML = filtered.map(d => {
           const isOpen = state.openDays.includes(d.id);
           const notes = state.customNotes[d.id] || [];
+          const liveW = state.liveWeather && state.liveWeather[d.id];
+          const displayWeather = liveW ? liveW.label : d.weather;
           const bookedHtml = d.bookedItems.map(b => `
             <div class="booked-slot">
               <div class="booked-slot-head">
@@ -1699,7 +1709,7 @@
                     <div class="day-meta-row">
                       <span class="tag ${d.statusClass}">${escapeHtml(d.statusLabel)}</span>
                       <span class="tag tag-gray">${escapeHtml(d.city)}</span>
-                      ${d.weather ? `<span class="tag tag-sky">${escapeHtml(d.weather)}</span>` : ''}
+                      ${displayWeather ? `<span class="tag tag-sky">${escapeHtml(displayWeather)}</span>` : ''}
                       ${notes.length ? `<span class="tag tag-teal">自定义 ${notes.length} 条</span>` : ''}
                     </div>
                     <div class="day-title">${escapeHtml(d.title)}</div>
@@ -1725,7 +1735,7 @@
                     <div class="info-box-val">${escapeHtml(d.hotel)}</div>
                   </div>
                 </div>
-                ${d.weather ? `<div class="weather-banner"><span class="weather-temp">预计气温：${escapeHtml(d.weather)}</span><span><strong>穿衣建议：</strong>${escapeHtml(d.outfit)}</span></div>` : ''}
+                ${displayWeather ? `<div class="weather-banner"><span class="weather-temp">${liveW ? '实时预报' : '预计气温'}：${escapeHtml(displayWeather)}</span><span><strong>穿衣建议：</strong>${escapeHtml(d.outfit)}</span></div>` : ''}
                 <p class="day-desc">${escapeHtml(d.description)}</p>
                 ${bookedHtml}
                 ${d.tip ? `<div class="day-tip"><strong>衔接提示：</strong>${escapeHtml(d.tip)}</div>` : ''}
@@ -2069,7 +2079,93 @@
         updateCounters();
       }
 
+      const WEATHER_COORDS = {
+        sydney: { lat: -33.8688, lon: 151.2093 },
+        christchurch: { lat: -43.5333, lon: 172.6333 },
+        tekapo: { lat: -44.0064, lon: 170.4803 },
+        queenstown: { lat: -45.0302, lon: 168.6627 },
+        milford: { lat: -44.6721, lon: 167.9248 }
+      };
+
+      function wmoToZh(code) {
+        if (code === 0) return '晴朗';
+        if (code <= 2) return '晴间多云';
+        if (code === 3) return '多云/阴';
+        if (code === 45 || code === 48) return '有雾';
+        if (code >= 51 && code <= 57) return '毛毛雨';
+        if (code >= 61 && code <= 67) return '降雨';
+        if (code >= 71 && code <= 77) return '降雪';
+        if (code >= 80 && code <= 82) return '阵雨';
+        if (code >= 95) return '雷阵雨';
+        return '多云';
+      }
+
+      function updateWeatherBadge() {
+        const badge = document.getElementById('weatherSyncBadge');
+        if (!badge) return;
+        if (state.weatherUpdatedAt) {
+          badge.textContent = '实时天气已更新 · ' + state.weatherUpdatedAt;
+        } else {
+          badge.textContent = '离线可用 · 联网自动同步实时天气';
+        }
+      }
+
+      async function syncLiveWeather(manual) {
+        const btn = document.getElementById('refreshWeatherBtn');
+        if (manual && btn) btn.disabled = true;
+        try {
+          const entries = Object.entries(WEATHER_COORDS);
+          const results = await Promise.all(entries.map(async ([key, c]) => {
+            const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon + '&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_probability_max&forecast_days=16&timezone=auto';
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const json = await res.json();
+            return [key, json.daily || null];
+          }));
+          const byCity = {};
+          results.forEach(([key, daily]) => {
+            if (!daily || !Array.isArray(daily.time)) return;
+            byCity[key] = {};
+            daily.time.forEach((dt, idx) => {
+              const tMin = Math.round(daily.temperature_2m_min[idx]);
+              const tMax = Math.round(daily.temperature_2m_max[idx]);
+              const desc = wmoToZh(daily.weathercode[idx]);
+              const pop = daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : null;
+              const popStr = (typeof pop === 'number' && pop >= 30) ? (' · 降水' + pop + '%') : '';
+              byCity[key][dt] = { label: tMin + '–' + tMax + '°C · ' + desc + popStr };
+            });
+          });
+          let updatedCount = 0;
+          DAYS_DATA.forEach(d => {
+            const hit = byCity[d.weatherLoc] && byCity[d.weatherLoc][d.isoDate];
+            if (hit) {
+              state.liveWeather[d.id] = hit;
+              updatedCount++;
+            }
+          });
+          if (updatedCount > 0) {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            state.weatherUpdatedAt = (now.getMonth() + 1) + '/' + now.getDate() + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+            saveState();
+            renderTimeline();
+            updateWeatherBadge();
+            if (manual) showToast('已同步 ' + updatedCount + ' 天最新天气预报');
+          } else if (manual) {
+            showToast('暂无更新日期在 16 天预报窗口内，已保留默认参考');
+          }
+        } catch (err) {
+          if (manual) showToast('当前离线或网络受限，继续显示已缓存天气');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      document.getElementById('refreshWeatherBtn').addEventListener('click', () => syncLiveWeather(true));
+
       initRender();
+      updateWeatherBadge();
+      syncLiveWeather(false);
     })();
   </script>
 </body>
