@@ -989,7 +989,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">已确认航班与活动</div>
-          <div class="stat-val">3 程机票 · 3 项体验</div>
+          <div class="stat-val">3 程机票 · 4 项体验</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">关键衔接提醒</div>
@@ -1010,7 +1010,7 @@
           每日时间轴 <span class="tab-badge">12</span>
         </button>
         <button class="tab-btn" data-tab="bookings" role="tab" aria-selected="false">
-          已订与住宿 <span class="tab-badge">11</span>
+          已订与住宿 <span class="tab-badge">12</span>
         </button>
         <button class="tab-btn" data-tab="alerts" role="tab" aria-selected="false">
           衔接提醒 <span class="tab-badge" id="navAlertBadge">5</span>
@@ -1044,7 +1044,7 @@
           <button class="filter-pill active" data-filter="all">全部 12 天</button>
           <button class="filter-pill" data-filter="tour">跟团段 (12.20–24)</button>
           <button class="filter-pill" data-filter="booked">含已订项目</button>
-          <button class="filter-pill" data-filter="unplanned">待规划 (12.25–30)</button>
+          <button class="filter-pill" data-filter="unplanned">待规划 (12.26–30)</button>
         </div>
         <div>
           <button class="text-btn" id="toggleAllDaysBtn">展开全部日程</button>
@@ -1061,7 +1061,7 @@
       <h2 class="section-heading">旅行团订单（12.20 – 12.24）</h2>
       <div class="cards-grid" id="tourBookingsGrid"></div>
 
-      <h2 class="section-heading">已预订活动项目（3 项）</h2>
+      <h2 class="section-heading">已预订活动项目（4 项）</h2>
       <div class="cards-grid" id="activityBookingsGrid"></div>
 
       <h2 class="section-heading">已预订住宿分段（共 11 晚）</h2>
@@ -1276,16 +1276,18 @@
           ]
         },
         {
-          id: 'd6', isoDate: '2026-12-25', weatherLoc: 'queenstown', weather: '7–18°C · 阴有阵雨', outfit: '圣诞节慢逛防阵雨：舒适长袖/卫衣 + 防水风衣/冲锋衣 + 运动鞋，随身带折叠伞。', date: '12.25', weekday: '周五', city: '皇后镇',
-          phase: 'unplanned', statusLabel: '圣诞节 · 待规划', statusClass: 'tag-coral', cardStyle: 'highlight-alert',
-          title: '圣诞节公休 · 皇后镇慢节奏自由行',
-          subtitle: '待安排（建议湖畔徒步 / 公共厨房做圣诞餐 / 确认营业项目）',
-          transport: '市中心步行即可到达湖畔、皇后镇花园与步道',
-          meals: '自理（多数超市与餐厅关门，需提前采买或预订）',
+          id: 'd6', isoDate: '2026-12-25', weatherLoc: 'queenstown', weather: '9–18°C · 多云间晴', outfit: '白天多云间晴适合外景拍照：短袖/长袖 + 卫衣/薄外套 + 防风防水冲锋衣（傍晚备阵雨）+ 舒适运动鞋。', date: '12.25', weekday: '周五', city: '格林诺奇 · 箭镇 · 瓦纳卡',
+          phase: 'booked', hasBooked: true, statusLabel: '圣诞节 · 2–9人小团（确认中）', statusClass: 'tag-teal', cardStyle: 'highlight-booked',
+          title: '格林诺奇 + 天堂镇 + 箭镇 + 卡瓦劳大桥 + 瓦纳卡一日游',
+          subtitle: '08:00 Haka House 上门接 → 7 站精华环线 → 18:30–19:00 送回',
+          transport: '2–9 人中文司兼导小团（Haka House 上门接送，08:00–08:20 接早 / 18:30–19:00 回）',
+          meals: '餐饮自理（12:15–13:10 返回皇后镇自由用餐，圣诞当天建议提前备好干粮）',
           hotel: '哈卡皇后镇湖畔酒店 Haka House Queenstown Lakefront（续住）',
-          description: '12 月 25 日为新西兰圣诞节法定假日，超市和大量餐馆停业。适合在瓦卡蒂普湖畔野餐、走皇后镇山/本洛蒙德步道或皇后镇花园轻徒步。',
-          tip: '务必在 12.23 或 12.24 提前买好 25 日全天食材或干粮；如想吃圣诞大餐或玩极限项目，需提前确认圣诞当天是否营业并预订。',
-          bookedItems: []
+          description: '圣诞节完美充实的一天！上午游览格林诺奇红房子湖畔与《魔戒》天堂小镇，11:30 返皇后镇午休；下午串联箭镇、卡瓦劳大桥蹦极起源地、Cromwell 水果小镇、迷宫世界斜房子与瓦纳卡孤独的树，傍晚送回青旅。',
+          tip: '订单当前为“确认中”（最晚当地时间 12.14 14:22 / 北京时间 09:22 前出结果）；12.25 圣诞当天多数餐厅停业，12:15–13:10 午饭建议提前备干粮；费用不含司导小费（建议 6 NZD）与额外门票，若最终仅 2 人成团需补 60 NZD。',
+          bookedItems: [
+            { time: '08:00 接早 – 19:00 回', name: '新西兰格林诺奇-箭镇-瓦纳卡一日游（2–9人小团）', meta: '确认中（12.14 14:22 前确认）｜ 上车点：Haka House Queenstown Lakefront ｜ 订单号：1128151127193230' }
+          ]
         },
         {
           id: 'd7', isoDate: '2026-12-26', weatherLoc: 'queenstown', weather: '8–18°C · 晴朗', outfit: '南岛晴天紫外线极强：白天短袖/衬衫 + 薄防晒外套 + 墨镜、遮阳帽与高倍防晒霜；早晚加防风外套。', date: '12.26', weekday: '周六', city: '皇后镇',
@@ -1442,6 +1444,19 @@
               '退改：2026-12-17 00:00（当地时间）前免费退订'
             ],
             defaultRef: '1128151124287480'
+          },
+          {
+            id: 'bk_glenorchy',
+            name: '新西兰格林诺奇-箭镇-瓦纳卡一日游（2–9人小团）',
+            badge: '确认中 · 12.25 圣诞节',
+            badgeClass: 'tag-amber',
+            details: [
+              '套餐：B-1人可拼（1份），最晚当地时间 12.14 14:22（北京时间 09:22）前确认',
+              '接送：08:00 上门接（Haka House Queenstown Lakefront），约 18:30–19:00 送回',
+              '路线：格林诺奇红房子 → 天堂小镇 → 皇后镇午休 → 箭镇 → 卡瓦劳大桥 → Cromwell 水果小镇 → 迷宫世界斜房子 → 瓦纳卡孤独的树',
+              '不含：餐饮、额外景点门票、司导小费（建议 6 NZD）；仅 2 人成团需补 60 NZD/人'
+            ],
+            defaultRef: '1128151127193230'
           }
         ],
         hotels: [
@@ -1520,8 +1535,8 @@
           id: 'al_4',
           priority: '节假日提示',
           priorityClass: 'tag-coral',
-          title: '12.25 圣诞节公休：提前备好食物或预订营业餐厅',
-          desc: '12 月 25 日新西兰绝大多数超市（Woolworths、Pak\'nSave 等）和餐馆暂停营业。建议 12.23 蒸汽船返程后或 12.24 晚间提前备好 25 日干粮与食材（青旅公共厨房很方便），若想体验圣诞大餐或户外活动请尽早确认营业时间。'
+          title: '12.25 圣诞节小团确认 + 当日午晚餐干粮准备',
+          desc: '12.25 已下单格林诺奇-箭镇-瓦纳卡一日游（最晚北京时间 12.14 09:22 前确认结果），完美解决圣诞当天出行。但 12 月 25 日新西兰绝大多数超市和餐馆停业，行程中 12:15–13:10 皇后镇自由午餐与晚餐建议在 12.23/24 提前买好三明治、水果或干粮备用。'
         },
         {
           id: 'al_5',
@@ -1539,7 +1554,7 @@
         { id: 'ck_4', cat: '行程衔接', text: '确认 12.24 米尔福德峡湾（预计 06:50 集合）最终接送站点与大件行李安置方案（12.17 前可免费退）', done: false },
         { id: 'ck_5', cat: '行程衔接', text: '发邮件或留言给 Haka House，申请合并 12.24–26 与 12.26–30 两笔床位订单', done: false },
         { id: 'ck_6', cat: '行程衔接', text: '12.15 00:00 前再次确认 12.23 TSS 蒸汽船（11:00 场）无需退改', done: false },
-        { id: 'ck_7', cat: '行程衔接', text: '规划 12.25 圣诞节当天餐食/活动，并列好 12.26–12.29 皇后镇备选清单', done: false },
+        { id: 'ck_7', cat: '行程衔接', text: '留意北京时间 12.14 09:22 前 12.25 格林诺奇小团确认通知，并提前买好 12.25 午晚餐干粮', done: false },
         { id: 'ck_8', cat: '打包准备', text: '新西兰夏季防晒三件套（高倍防晒霜、墨镜、遮阳帽）+ 蒂卡波观星防风保暖外套', done: false },
         { id: 'ck_9', cat: '打包准备', text: '澳标三孔转换插头、充电宝、以及青旅必备（耳塞、眼罩、拖鞋、小挂锁）', done: false },
         { id: 'ck_10', cat: '打包准备', text: '晕车药（12.22 中线长途车 & 12.24 峡湾盘山路非常实用）', done: false },
@@ -1554,7 +1569,7 @@
           timelineFilter: 'all',
           openDays: ['d0', 'd1', 'd4', 'd5'],
           customNotes: {},
-          bookingRefs: { bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480' },
+          bookingRefs: { bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480', bk_glenorchy: '1128151127193230' },
           resolvedAlerts: [],
           checklist: DEFAULT_CHECKLIST.map(item => Object.assign({}, item)),
           checkFilter: 'all',
@@ -1570,7 +1585,7 @@
             timelineFilter: parsed.timelineFilter || 'all',
             openDays: Array.isArray(parsed.openDays) ? parsed.openDays : fallback.openDays,
             customNotes: parsed.customNotes && typeof parsed.customNotes === 'object' ? parsed.customNotes : {},
-            bookingRefs: Object.assign({ bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480' }, parsed.bookingRefs || {}),
+            bookingRefs: Object.assign({ bk_f1: 'NH6H8Z', bk_f2: 'D5YVW3', bk_tss: '1128151125596904', bk_milford: '1128151124287480', bk_glenorchy: '1128151127193230' }, parsed.bookingRefs || {}),
             resolvedAlerts: Array.isArray(parsed.resolvedAlerts) ? parsed.resolvedAlerts : [],
             checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : fallback.checklist,
             checkFilter: parsed.checkFilter || 'all',
